@@ -2,6 +2,8 @@ provider "aws" {
   region = "us-east-2"
 }
 
+# This is referenced in assert in website.tftest.hcl as aws_s3_bucket.se_bucket.bucket
+# var.bucket_name is assigned in website.tftest.hcl under run "create_bucket"
 resource "aws_s3_bucket" "s3_bucket" {
   bucket = var.bucket_name
 }
